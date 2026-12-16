@@ -4,268 +4,723 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>QR Menü</title>
-  <meta name="theme-color" content="#1c1917" />
+  <meta name="theme-color" content="#14110f" />
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface-muted: #f3ede4;
-      --text: #1c1917;
-      --muted: #6b6259;
-      --accent: #9a3412;
-      --accent-soft: #ffedd5;
-      --border: #e7dfd4;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --ok: #15803d;
-      --ok-soft: #dcfce7;
-      --radius: 16px;
-      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+      --bg: #14110f;
+      --surface: #1e1916;
+      --surface-2: #28211d;
+      --text: #f5efe8;
+      --muted: #b5a89b;
+      --border: #332a24;
+      --accent: #d4a36a;
+      --accent-soft: rgba(212, 163, 106, 0.16);
+      --accent-ink: #1a130d;
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding: 0;
+      height: 100%;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #292524 0%, #1c1917 100%);
-      color: #faf7f2;
-      padding: 28px 18px 22px;
-      text-align: center;
+    @keyframes fadeStage {
+      from { opacity: 0.25; transform: scale(1.03); }
+      to { opacity: 1; transform: scale(1); }
     }
-    .hero h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 700;
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .serif {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
       letter-spacing: -0.02em;
     }
-    .hero .branch {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: #d6ccc2;
-    }
 
-    .sticky-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250, 247, 242, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px 10px;
-    }
-    .search-wrap {
-      max-width: 720px;
-      margin: 0 auto 10px;
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.95rem;
-      color: var(--text);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 0.95rem;
-      pointer-events: none;
-    }
-
-    .cats {
-      max-width: 720px;
+    .app {
+      max-width: 460px;
+      height: 100dvh;
       margin: 0 auto;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      flex-direction: column;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
     }
 
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 48px;
+    @media (min-width: 520px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #241d18 0%, #0d0b0a 70%);
+        padding: 18px;
+      }
+      .app {
+        width: 100%;
+        height: min(840px, calc(100dvh - 36px));
+        border-radius: 34px;
+        border: 1px solid var(--border);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      }
     }
 
-    .cat-section { margin-top: 20px; scroll-margin-top: 122px; }
-    .cat-section:first-child { margin-top: 4px; }
-    .cat-title {
-      margin: 0 0 10px 2px;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
+    /* Üst Bar */
+    .header {
+      flex-shrink: 0;
+      padding: 16px 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-    .cat-count {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-muted);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .items {
-      display: grid;
       gap: 10px;
     }
-    .card {
+    .brand-sub {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+    }
+    .brand-title {
+      margin: 2px 0 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .tray-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .tray-btn:hover { border-color: var(--accent); }
+    .tray-btn:active { transform: scale(0.96); }
+    .tray-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Arama çekmecesi */
+    .search-box {
+      display: none;
+      margin-top: 10px;
+    }
+    .search-box.open { display: block; }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--muted); }
+
+    /* Kategori şeridi */
+    .cat-bar {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      margin-top: 12px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .cat-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Ana Sahne & Film Şeridi */
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px 14px;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .stage-card {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      animation: fadeStage 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .card.sold-out { opacity: 0.62; }
-    .thumb {
-      width: 74px;
-      height: 74px;
-      border-radius: 12px;
+    .stage-img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      flex: 0 0 74px;
-      background: var(--surface-muted);
+      display: block;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .card-body { flex: 1; min-width: 0; }
-    .card-top {
+    .stage-card:hover .stage-img { transform: scale(1.06); }
+
+    .stage-placeholder {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 25%, #342921 0%, #1a1411 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      color: rgba(212, 163, 106, 0.32);
+    }
+
+    .stage-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 11, 9, 0.94) 0%, rgba(14, 11, 9, 0.42) 45%, rgba(14, 11, 9, 0.2) 100%);
+      pointer-events: none;
+    }
+
+    .stage-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stage-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(20, 17, 15, 0.65);
+      color: #f6dec0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+    .stage-pill.sold-out {
+      background: rgba(185, 28, 28, 0.85);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .price-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.96);
+      color: #1a130d;
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .stage-bottom {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      color: #fff;
+    }
+    .stage-cat {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+    }
+    .stage-name {
+      margin: 4px 0 0;
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .stage-desc {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(245, 239, 232, 0.86);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .stage-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-ink);
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+    .btn-primary.picked {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(20, 17, 15, 0.55);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(20, 17, 15, 0.8); }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    /* Alt Film Şeridi */
+    .filmstrip-wrap {
+      flex-shrink: 0;
+    }
+    .filmstrip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .filmstrip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filmstrip::-webkit-scrollbar { display: none; }
+    .thumb-card {
+      flex: 0 0 98px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: transform 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+    .thumb-card:hover { opacity: 0.95; }
+    .thumb-card.active {
+      border-color: var(--accent);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .thumb-media {
+      position: relative;
+      height: 62px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+    .thumb-card:hover .thumb-img { transform: scale(1.08); }
+    .thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: rgba(212, 163, 106, 0.45);
+    }
+    .thumb-check {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-info {
+      padding: 6px 8px 7px;
+    }
+    .thumb-name {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-price {
+      margin: 2px 0 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Boş / Hata Durumu */
+    .state-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    /* Opak Modallar (Arka planla karışma sıfır) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; padding: 18px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: sheetIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (min-width: 520px) {
+      .modal-sheet { border-radius: 28px; }
+    }
+    .modal-hero {
+      position: relative;
+      height: 240px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 11, 9, 0.72);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .modal-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    .item-name {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 650;
-      color: var(--text);
-    }
-    .prices {
-      text-align: right;
-      flex: 0 0 auto;
-    }
-    .price {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .half-price {
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .desc {
+    .modal-title {
       margin: 4px 0 0;
-      font-size: 0.86rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+    .modal-desc {
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--muted);
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 14px;
     }
     .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-muted);
-      color: var(--muted);
-    }
-    .badge.ok { background: var(--ok-soft); color: var(--ok); }
-    .badge.danger { background: var(--danger-soft); color: var(--danger); }
-    .badge.accent { background: var(--accent-soft); color: var(--accent); }
-
-    .state-box {
-      text-align: center;
-      padding: 48px 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .retry-btn {
-      margin-top: 12px;
-      padding: 9px 18px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
+      font-size: 11px;
       font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+
+    .allergen-box {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Seçkim (Garsona Göster) satırları */
+    .tray-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .tray-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tray-row-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-2);
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
       cursor: pointer;
     }
-
-    footer {
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding: 18px 14px 28px;
+    .tray-summary {
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .tray-note {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <h1 id="restaurant-name">Menü</h1>
-    <p id="branch-name" class="branch"></p>
-  </header>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div style="min-width:0">
+          <p id="branch-name" class="brand-sub">QR Menü</p>
+          <h1 id="restaurant-name" class="serif brand-title">Yükleniyor…</h1>
+        </div>
+        <div class="header-actions">
+          <button id="btn-search" class="icon-btn" type="button" aria-label="Menüde ara">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button id="btn-tray" class="tray-btn" type="button">
+            <span>Seçkim</span>
+            <span id="tray-count" class="tray-count">0</span>
+          </button>
+        </div>
+      </div>
 
-  <div class="sticky-bar">
-    <div class="search-wrap">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input
-        id="search"
-        class="search-input"
-        type="search"
-        placeholder="Ürün veya kategori ara..."
-        autocomplete="off"
-      />
-    </div>
-    <nav id="cat-nav" class="cats" aria-label="Kategoriler"></nav>
+      <div id="search-box" class="search-box">
+        <input id="search-input" class="search-input" type="search" placeholder="Ürün veya kategori ara…" autocomplete="off" />
+      </div>
+
+      <nav id="cat-bar" class="cat-bar" aria-label="Kategoriler"></nav>
+    </header>
+
+    <main id="stage-root" class="stage-wrap">
+      <div class="state-box">Menü yükleniyor…</div>
+    </main>
   </div>
 
-  <main id="content">
-    <div class="state-box">Menü yükleniyor…</div>
-  </main>
+  <!-- Ürün Detay Modalı -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div id="d-hero" class="modal-hero">
+        <img id="d-img" src="" alt="" />
+        <button id="d-close" class="modal-close" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <p id="d-cat" class="stage-cat"></p>
+            <h2 id="d-name" class="serif modal-title"></h2>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div id="d-price" class="price-pill"></div>
+            <div id="d-half" style="margin-top:4px;font-size:11px;color:var(--muted)"></div>
+          </div>
+        </div>
+        <p id="d-desc" class="modal-desc"></p>
+        <div id="d-badges" class="badges"></div>
+        <div id="d-allergens" class="allergen-box" style="display:none"></div>
+        <div class="modal-footer">
+          <button id="d-pick" class="btn-primary" type="button">+ Seçkime Ekle</button>
+          <button id="d-ok" class="btn-ghost" type="button" style="border-color:var(--border);background:var(--surface)">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <footer id="footer"></footer>
+  <!-- Seçkim (Garsona Göster) Modalı -->
+  <div id="tray-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-body">
+        <div class="modal-head" style="padding-bottom:12px;border-bottom:1px solid var(--border)">
+          <div>
+            <p class="stage-cat">Garsona Göster</p>
+            <h2 class="serif modal-title">Seçtiğim Lezzetler</h2>
+          </div>
+          <button id="t-close" class="icon-btn" type="button" aria-label="Kapat">✕</button>
+        </div>
+        <div id="t-list" style="margin-top:14px;display:flex;flex-direction:column;gap:9px;max-height:46dvh;overflow-y:auto"></div>
+        <div class="tray-summary">
+          <span style="color:var(--muted)">Tahmini Toplam (KDV Dahil)</span>
+          <strong id="t-total" style="font-size:1.15rem;color:var(--accent);font-variant-numeric:tabular-nums">₺0</strong>
+        </div>
+        <p id="t-updated" class="tray-note">Garsonunuz geldiğinde bu listeyi doğrudan gösterebilirsiniz.</p>
+        <div class="modal-footer">
+          <button id="t-clear" class="btn-ghost" type="button" style="border-color:var(--border);background:var(--surface)">Temizle</button>
+          <button id="t-ok" class="btn-primary" type="button">Tamam</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const moneyFmt = new Intl.NumberFormat("tr-TR", {
@@ -276,15 +731,23 @@
 
     const elRestaurant = document.getElementById("restaurant-name");
     const elBranch = document.getElementById("branch-name");
-    const elCatNav = document.getElementById("cat-nav");
-    const elContent = document.getElementById("content");
-    const elSearch = document.getElementById("search");
-    const elFooter = document.getElementById("footer");
+    const elCatBar = document.getElementById("cat-bar");
+    const elStageRoot = document.getElementById("stage-root");
+    const elSearchBox = document.getElementById("search-box");
+    const elSearchInput = document.getElementById("search-input");
+    const elTrayCount = document.getElementById("tray-count");
+
+    const elDetailModal = document.getElementById("detail-modal");
+    const elTrayModal = document.getElementById("tray-modal");
 
     let menuData = null;
-    let activeCategoryId = "ALL";
+    let activeCatId = "ALL";
+    let selectedItemId = null;
+    let searchQuery = "";
+    let modalItem = null;
+    const picked = new Map(); // id -> { item, qty }
 
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -293,157 +756,341 @@
         .replace(/'/g, "&#39;");
     }
 
-    function isSafeImageUrl(url) {
-      if (!url || typeof url !== "string") return false;
-      return /^https?:\/\//i.test(url) || url.startsWith("./") || url.startsWith("images/");
-    }
-
-    function renderBadges(item) {
-      const list = [];
-      if (item.available === false) list.push('<span class="badge danger">Tükendi</span>');
-      if (item.isVegan) list.push('<span class="badge ok">Vegan</span>');
-      else if (item.isVeg) list.push('<span class="badge ok">Vejetaryen</span>');
-      if (item.isGlutenFree) list.push('<span class="badge accent">Glutensiz</span>');
-      if (item.isHalal) list.push('<span class="badge">Helal</span>');
-      if (Array.isArray(item.allergens) && item.allergens.length > 0) {
-        list.push('<span class="badge">Alerjen: ' + escapeHtml(item.allergens.join(", ")) + "</span>");
+    function safeImg(url) {
+      if (!url || typeof url !== "string") return null;
+      if (/^https?:\/\//i.test(url) || url.startsWith("./images/") || url.startsWith("images/")) {
+        return url;
       }
-      return list.length ? '<div class="badges">' + list.join("") + "</div>" : "";
+      return null;
     }
 
-    function renderCategoriesNav(categories) {
-      const buttons = [
-        '<button type="button" class="cat-btn ' + (activeCategoryId === "ALL" ? "active" : "") + '" data-cat="ALL">Tümü</button>',
-        ...categories.map(
+    function flatVisibleItems() {
+      if (!menuData) return [];
+      const cats = (menuData.categories || []).slice().sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+      const out = [];
+      for (const cat of cats) {
+        if (activeCatId !== "ALL" && cat.id !== activeCatId) continue;
+        const items = (cat.items || []).slice().sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+        for (const item of items) {
+          if (searchQuery) {
+            const hay = (cat.name + " " + item.name + " " + (item.description || "")).toLocaleLowerCase("tr-TR");
+            if (!hay.includes(searchQuery)) continue;
+          }
+          out.push({ ...item, _catName: cat.name });
+        }
+      }
+      return out;
+    }
+
+    function updateTrayBadge() {
+      let totalQty = 0;
+      picked.forEach(({ qty }) => { totalQty += qty; });
+      elTrayCount.textContent = String(totalQty);
+    }
+
+    function togglePick(item, e) {
+      if (e) e.stopPropagation();
+      if (item.available === false) return;
+      if (picked.has(item.id)) picked.delete(item.id);
+      else picked.set(item.id, { item, qty: 1 });
+      updateTrayBadge();
+      renderStage();
+      if (modalItem && modalItem.id === item.id) syncDetailPickBtn();
+    }
+
+    function syncDetailPickBtn() {
+      const btn = document.getElementById("d-pick");
+      if (!modalItem) return;
+      const isP = picked.has(modalItem.id);
+      btn.disabled = modalItem.available === false;
+      btn.className = "btn-primary" + (isP ? " picked" : "");
+      btn.textContent = modalItem.available === false
+        ? "Şu An Tükendi"
+        : isP ? "✓ Seçkimden Çıkar" : "+ Seçkime Ekle";
+    }
+
+    function openDetail(item) {
+      modalItem = item;
+      const imgUrl = safeImg(item.imageUrl);
+      const elHero = document.getElementById("d-hero");
+      const elImg = document.getElementById("d-img");
+      if (imgUrl) {
+        elHero.style.display = "block";
+        elImg.src = imgUrl;
+        elImg.alt = item.name;
+        elImg.onerror = () => { elHero.style.display = "none"; };
+      } else {
+        elHero.style.display = "none";
+      }
+
+      document.getElementById("d-cat").textContent = item._catName || "";
+      document.getElementById("d-name").textContent = item.name;
+      document.getElementById("d-price").textContent = moneyFmt.format(Number(item.price));
+      document.getElementById("d-half").textContent =
+        item.halfPrice != null ? "Yarım: " + moneyFmt.format(Number(item.halfPrice)) : "";
+      document.getElementById("d-desc").textContent =
+        item.description || "Güncel kasa menümüzden taze olarak hazırlanır.";
+
+      const badges = [];
+      if (item.available === false) badges.push('<span class="badge danger">Tükendi</span>');
+      if (item.isVegan) badges.push('<span class="badge ok">Vegan</span>');
+      else if (item.isVeg) badges.push('<span class="badge ok">Vejetaryen</span>');
+      if (item.isGlutenFree) badges.push('<span class="badge accent">Glutensiz</span>');
+      if (item.isHalal) badges.push('<span class="badge">Helal</span>');
+      document.getElementById("d-badges").innerHTML = badges.join("");
+
+      const elAllergens = document.getElementById("d-allergens");
+      if (Array.isArray(item.allergens) && item.allergens.length > 0) {
+        elAllergens.innerHTML = "<strong>Alerjen Uyarısı:</strong> " + esc(item.allergens.join(", "));
+        elAllergens.style.display = "block";
+      } else {
+        elAllergens.style.display = "none";
+      }
+
+      syncDetailPickBtn();
+      elDetailModal.classList.add("open");
+    }
+
+    function renderCategories() {
+      const cats = (menuData?.categories || []).slice().sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+      const all = [{ id: "ALL", name: "Tümü" }, ...cats];
+      elCatBar.innerHTML = all
+        .map(
           (c) =>
-            '<button type="button" class="cat-btn ' +
-            (activeCategoryId === c.id ? "active" : "") +
+            '<button type="button" class="cat-tab ' +
+            (activeCatId === c.id ? "active" : "") +
             '" data-cat="' +
-            escapeHtml(c.id) +
+            esc(c.id) +
             '">' +
-            escapeHtml(c.name) +
+            esc(c.name) +
             "</button>",
-        ),
-      ];
-      elCatNav.innerHTML = buttons.join("");
-      elCatNav.querySelectorAll(".cat-btn").forEach((btn) => {
+        )
+        .join("");
+      elCatBar.querySelectorAll(".cat-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeCategoryId = btn.dataset.cat || "ALL";
-          renderMenu();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          activeCatId = btn.dataset.cat || "ALL";
+          selectedItemId = null;
+          renderCategories();
+          renderStage();
         });
       });
     }
 
-    function renderMenu() {
-      if (!menuData) return;
-      const q = elSearch.value.trim().toLocaleLowerCase("tr-TR");
-      const allCats = (menuData.categories || []).slice().sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-      renderCategoriesNav(allCats);
+    function topBadgeText(item) {
+      if (item.available === false) return { text: "Tükendi", cls: "stage-pill sold-out" };
+      if (item.isVegan) return { text: "Vegan", cls: "stage-pill" };
+      if (item.isGlutenFree) return { text: "Glutensiz", cls: "stage-pill" };
+      if (item.isVeg) return { text: "Vejetaryen", cls: "stage-pill" };
+      return { text: item._catName || "Özel Seçki", cls: "stage-pill" };
+    }
 
-      const visibleCats = allCats
-        .filter((c) => activeCategoryId === "ALL" || c.id === activeCategoryId)
-        .map((c) => {
-          const items = (c.items || [])
-            .slice()
-            .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-            .filter((item) => {
-              if (!q) return true;
-              const hay = (c.name + " " + item.name + " " + (item.description || "")).toLocaleLowerCase("tr-TR");
-              return hay.includes(q);
-            });
-          return { ...c, items };
-        })
-        .filter((c) => c.items.length > 0);
-
-      if (visibleCats.length === 0) {
-        elContent.innerHTML = '<div class="state-box">Aramanıza uygun ürün bulunamadı.</div>';
+    function renderStage() {
+      const list = flatVisibleItems();
+      if (list.length === 0) {
+        elStageRoot.innerHTML = '<div class="state-box">Aramanıza uygun ürün bulunamadı.</div>';
         return;
       }
 
-      elContent.innerHTML = visibleCats
-        .map(
-          (cat) =>
-            '<section class="cat-section">' +
-            '<h2 class="cat-title"><span>' +
-            escapeHtml(cat.name) +
-            '</span><span class="cat-count">' +
-            cat.items.length +
-            "</span></h2>" +
-            '<div class="items">' +
-            cat.items
-              .map((item) => {
-                const imgHtml = isSafeImageUrl(item.imageUrl)
-                  ? '<img class="thumb" src="' +
-                    escapeHtml(item.imageUrl) +
-                    '" alt="' +
-                    escapeHtml(item.name) +
-                    '" loading="lazy" onerror="this.style.display=\'none\'" />'
-                  : "";
-                const halfHtml =
-                  item.halfPrice != null
-                    ? '<div class="half-price">Yarım: ' + moneyFmt.format(Number(item.halfPrice)) + "</div>"
-                    : "";
-                const descHtml = item.description
-                  ? '<p class="desc">' + escapeHtml(item.description) + "</p>"
-                  : "";
-                return (
-                  '<article class="card ' +
-                  (item.available === false ? "sold-out" : "") +
-                  '">' +
-                  imgHtml +
-                  '<div class="card-body">' +
-                  '<div class="card-top">' +
-                  '<h3 class="item-name">' +
-                  escapeHtml(item.name) +
-                  "</h3>" +
-                  '<div class="prices"><div class="price">' +
-                  moneyFmt.format(Number(item.price)) +
-                  "</div>" +
-                  halfHtml +
-                  "</div>" +
-                  "</div>" +
-                  descHtml +
-                  renderBadges(item) +
-                  "</div>" +
-                  "</article>"
-                );
-              })
-              .join("") +
-            "</div></section>",
-        )
-        .join("");
+      let curIndex = list.findIndex((x) => x.id === selectedItemId);
+      if (curIndex < 0) {
+        curIndex = 0;
+        selectedItemId = list[0].id;
+      }
+      const cur = list[curIndex];
+      const imgUrl = safeImg(cur.imageUrl);
+      const isP = picked.has(cur.id);
+      const badge = topBadgeText(cur);
+
+      elStageRoot.innerHTML =
+        '<article id="stage-card" class="stage-card">' +
+        (imgUrl
+          ? '<img class="stage-img" src="' + esc(imgUrl) + '" alt="' + esc(cur.name) + '" onerror="this.outerHTML=\'<div class=stage-placeholder>☕</div>\'" />'
+          : '<div class="stage-placeholder">☕</div>') +
+        '<div class="stage-scrim"></div>' +
+        '<div class="stage-top">' +
+        '<span class="' + badge.cls + '">' + esc(badge.text) + "</span>" +
+        '<span class="price-pill">' + esc(moneyFmt.format(Number(cur.price))) + "</span>" +
+        "</div>" +
+        '<div class="stage-bottom">' +
+        '<p class="stage-cat">' + esc(cur._catName) + (cur.halfPrice != null ? " · Yarım " + esc(moneyFmt.format(Number(cur.halfPrice))) : "") + "</p>" +
+        '<h2 class="serif stage-name">' + esc(cur.name) + "</h2>" +
+        (cur.description ? '<p class="stage-desc">' + esc(cur.description) + "</p>" : "") +
+        '<div class="stage-actions">' +
+        '<button type="button" id="stage-pick" class="btn-primary ' + (isP ? "picked" : "") + '"' + (cur.available === false ? " disabled" : "") + ">" +
+        (cur.available === false ? "Şu An Tükendi" : isP ? "✓ Seçkimde" : "+ Seçkime Ekle") +
+        "</button>" +
+        '<button type="button" id="stage-detail" class="btn-ghost">Detay</button>' +
+        "</div>" +
+        "</div>" +
+        "</article>" +
+        '<section class="filmstrip-wrap">' +
+        '<div class="filmstrip-meta"><span>Tek dokunuşla sahneyi değiştirin</span><span>' + (curIndex + 1) + " / " + list.length + "</span></div>" +
+        '<div id="filmstrip" class="filmstrip">' +
+        list
+          .map((item) => {
+            const active = item.id === cur.id;
+            const thumbUrl = safeImg(item.imageUrl);
+            const itemPicked = picked.has(item.id);
+            return (
+              '<button type="button" class="thumb-card ' + (active ? "active" : "") + '" data-id="' + esc(item.id) + '">' +
+              '<div class="thumb-media">' +
+              (thumbUrl
+                ? '<img class="thumb-img" src="' + esc(thumbUrl) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.outerHTML=\'<div class=thumb-fallback>☕</div>\'" />'
+                : '<div class="thumb-fallback">☕</div>') +
+              (itemPicked ? '<span class="thumb-check">✓</span>' : "") +
+              "</div>" +
+              '<div class="thumb-info">' +
+              '<p class="thumb-name">' + esc(item.name) + "</p>" +
+              '<p class="thumb-price">' + esc(moneyFmt.format(Number(item.price))) + "</p>" +
+              "</div>" +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        "</section>";
+
+      document.getElementById("stage-pick").addEventListener("click", (e) => togglePick(cur, e));
+      document.getElementById("stage-detail").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDetail(cur);
+      });
+      const stageCard = document.getElementById("stage-card");
+      stageCard.addEventListener("click", () => openDetail(cur));
+
+      // Dokunmatik kaydırma desteği (ek kolaylık)
+      let touchStartX = 0;
+      stageCard.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stageCard.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) < 48) return;
+        const nextIdx = dx < 0 ? (curIndex + 1) % list.length : (curIndex - 1 + list.length) % list.length;
+        selectedItemId = list[nextIdx].id;
+        renderStage();
+      }, { passive: true });
+
+      const strip = document.getElementById("filmstrip");
+      strip.querySelectorAll(".thumb-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedItemId = btn.dataset.id;
+          renderStage();
+        });
+      });
+      const activeThumb = strip.querySelector(".thumb-card.active");
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    function openTray() {
+      const elList = document.getElementById("t-list");
+      let total = 0;
+      if (picked.size === 0) {
+        elList.innerHTML =
+          '<p style="text-align:center;padding:24px 0;font-size:13px;color:var(--muted)">Henüz bir lezzet seçmediniz. Beğendiğiniz ürünlerde "+ Seçkime Ekle" butonuna dokunun.</p>';
+      } else {
+        const rows = [];
+        picked.forEach(({ item, qty }) => {
+          total += Number(item.price) * qty;
+          const img = safeImg(item.imageUrl);
+          rows.push(
+            '<div class="tray-row">' +
+            '<div class="tray-row-left">' +
+            (img ? '<img class="tray-row-img" src="' + esc(img) + '" alt="' + esc(item.name) + '" />' : '<div class="tray-row-img" style="display:flex;align-items:center;justify-content:center">☕</div>') +
+            '<div style="min-width:0"><p style="margin:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(item.name) + "</p>" +
+            '<p style="margin:2px 0 0;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums">' + esc(moneyFmt.format(Number(item.price) * qty)) + "</p></div>" +
+            "</div>" +
+            '<div class="qty-ctrl">' +
+            '<button type="button" class="qty-btn" data-dec="' + esc(item.id) + '">−</button>' +
+            '<span style="min-width:18px;text-align:center;font-size:13px;font-weight:700">' + qty + "</span>" +
+            '<button type="button" class="qty-btn" data-inc="' + esc(item.id) + '">+</button>' +
+            "</div>" +
+            "</div>",
+          );
+        });
+        elList.innerHTML = rows.join("");
+        elList.querySelectorAll("[data-inc]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const entry = picked.get(b.dataset.inc);
+            if (entry) { entry.qty += 1; updateTrayBadge(); openTray(); }
+          });
+        });
+        elList.querySelectorAll("[data-dec]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const entry = picked.get(b.dataset.dec);
+            if (!entry) return;
+            if (entry.qty > 1) entry.qty -= 1;
+            else picked.delete(b.dataset.dec);
+            updateTrayBadge();
+            renderStage();
+            openTray();
+          });
+        });
+      }
+      document.getElementById("t-total").textContent = moneyFmt.format(total);
+      elTrayModal.classList.add("open");
     }
 
     async function loadMenu() {
-      elContent.innerHTML = '<div class="state-box">Menü yükleniyor…</div>';
+      elStageRoot.innerHTML = '<div class="state-box">Menü yükleniyor…</div>';
       try {
         const res = await fetch("./menu.json?v=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         menuData = await res.json();
 
         const name = menuData.restaurant?.name || "Kafe Menü";
-        const branch = menuData.restaurant?.branchName || "";
+        const branch = menuData.restaurant?.branchName || "QR Menü";
         document.title = name + " — QR Menü";
         elRestaurant.textContent = name;
         elBranch.textContent = branch;
 
-        const updatedText = menuData.updatedAt
-          ? new Date(menuData.updatedAt).toLocaleString("tr-TR")
-          : "";
-        elFooter.textContent = updatedText
-          ? "Fiyatlarımıza KDV dahildir · Son güncelleme: " + updatedText
-          : "Fiyatlarımıza KDV dahildir";
+        if (menuData.updatedAt) {
+          document.getElementById("t-updated").textContent =
+            "Garsonunuz geldiğinde bu listeyi gösterebilirsiniz · Güncelleme: " +
+            new Date(menuData.updatedAt).toLocaleString("tr-TR");
+        }
 
-        renderMenu();
-      } catch (err) {
-        elContent.innerHTML =
-          '<div class="state-box">Menü yüklenemedi. Lütfen internet bağlantınızı kontrol edin.<br/>' +
-          '<button type="button" class="retry-btn" onclick="loadMenu()">Tekrar Dene</button></div>';
+        renderCategories();
+        renderStage();
+      } catch {
+        elStageRoot.innerHTML =
+          '<div class="state-box">Menü yüklenemedi. İnternet bağlantınızı kontrol edin.<button type="button" class="btn-primary" style="flex:0 0 auto;padding:10px 20px" onclick="loadMenu()">Tekrar Dene</button></div>';
       }
     }
 
-    elSearch.addEventListener("input", renderMenu);
+    // Olaylar
+    document.getElementById("btn-search").addEventListener("click", () => {
+      elSearchBox.classList.toggle("open");
+      if (elSearchBox.classList.contains("open")) elSearchInput.focus();
+    });
+    elSearchInput.addEventListener("input", () => {
+      searchQuery = elSearchInput.value.trim().toLocaleLowerCase("tr-TR");
+      selectedItemId = null;
+      renderStage();
+    });
+
+    document.getElementById("d-close").addEventListener("click", () => elDetailModal.classList.remove("open"));
+    document.getElementById("d-ok").addEventListener("click", () => elDetailModal.classList.remove("open"));
+    elDetailModal.addEventListener("click", (e) => { if (e.target === elDetailModal) elDetailModal.classList.remove("open"); });
+    document.getElementById("d-pick").addEventListener("click", () => { if (modalItem) togglePick(modalItem); });
+
+    document.getElementById("btn-tray").addEventListener("click", openTray);
+    document.getElementById("t-close").addEventListener("click", () => elTrayModal.classList.remove("open"));
+    document.getElementById("t-ok").addEventListener("click", () => elTrayModal.classList.remove("open"));
+    elTrayModal.addEventListener("click", (e) => { if (e.target === elTrayModal) elTrayModal.classList.remove("open"); });
+    document.getElementById("t-clear").addEventListener("click", () => {
+      picked.clear();
+      updateTrayBadge();
+      renderStage();
+      openTray();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        elDetailModal.classList.remove("open");
+        elTrayModal.classList.remove("open");
+      }
+    });
+
     loadMenu();
   </script>
 </body>
