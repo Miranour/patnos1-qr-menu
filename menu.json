@@ -1,68 +1,135 @@
 {
-  "version": 1765910000000,
-  "updatedAt": "2026-12-16T18:30:00.000Z",
+  "version": 1797452327508,
+  "updatedAt": "2026-12-16T20:18:47.508Z",
   "restaurant": {
-    "name": "Örnek Kafe",
-    "branchName": "Merkez Şube",
+    "name": "Nodedr Bistro (Demo)",
+    "branchName": "Main Branch",
     "currency": "TRY"
   },
   "categories": [
     {
-      "id": "cat-sicak",
-      "name": "Sıcak İçecekler",
-      "sortOrder": 1,
+      "id": "demo-cat-starters",
+      "name": "Starters",
+      "sortOrder": 0,
       "items": [
         {
-          "id": "item-turk-kahvesi",
-          "name": "Türk Kahvesi",
-          "description": "Geleneksel köz tadında, lokum ve su ile",
-          "price": 80,
+          "id": "demo-item-chicken-65",
+          "name": "Chicken 65",
+          "description": null,
+          "price": 320,
           "halfPrice": null,
           "imageUrl": null,
-          "isVeg": true,
-          "isVegan": true,
-          "isHalal": true,
-          "isGlutenFree": true,
+          "isVeg": false,
+          "isVegan": false,
+          "isHalal": false,
+          "isGlutenFree": false,
           "allergens": [],
           "available": true,
-          "sortOrder": 1
+          "sortOrder": 0
         },
         {
-          "id": "item-latte",
-          "name": "Caffè Latte",
-          "description": "Taze çekilmiş espresso ve kadifemsi süt köpüğü",
-          "price": 125,
+          "id": "demo-item-paneer-tikka",
+          "name": "Paneer Tikka",
+          "description": null,
+          "price": 280,
           "halfPrice": null,
           "imageUrl": null,
           "isVeg": true,
           "isVegan": false,
-          "isHalal": true,
-          "isGlutenFree": true,
-          "allergens": ["Süt"],
+          "isHalal": false,
+          "isGlutenFree": false,
+          "allergens": [],
           "available": true,
-          "sortOrder": 2
+          "sortOrder": 0
         }
       ]
     },
     {
-      "id": "cat-tatli",
-      "name": "Tatlılar",
-      "sortOrder": 2,
+      "id": "demo-cat-mains",
+      "name": "Main Course",
+      "sortOrder": 1,
       "items": [
         {
-          "id": "item-san-sebastian",
-          "name": "San Sebastian Cheesecake",
-          "description": "Belçika çikolata sosu ile servis edilir",
-          "price": 185,
+          "id": "demo-item-butter-chicken",
+          "name": "Butter Chicken",
+          "description": null,
+          "price": 480,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": false,
+          "isVegan": false,
+          "isHalal": false,
+          "isGlutenFree": false,
+          "allergens": [],
+          "available": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "demo-item-margherita",
+          "name": "Margherita Pizza",
+          "description": null,
+          "price": 420,
           "halfPrice": null,
           "imageUrl": null,
           "isVeg": true,
           "isVegan": false,
-          "isHalal": true,
+          "isHalal": false,
           "isGlutenFree": false,
-          "allergens": ["Süt", "Yumurta", "Gluten"],
+          "allergens": [],
           "available": true,
-          "sortOrder": 1
+          "sortOrder": 0
+        },
+        {
+          "id": "cmxqbhpem001qzvlkgo38uumu",
+          "name": "bitter çikolata",
+          "description": null,
+          "price": 500,
+          "halfPrice": null,
+          "imageUrl": "/api/uploads/95bbb3fb-8008-403a-b24e-63bb2c2e6f5e.jpeg",
+          "isVeg": false,
+          "isVegan": false,
+          "isHalal": true,
+          "isGlutenFree": true,
+          "allergens": [],
+          "available": true,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "id": "demo-cat-drinks",
+      "name": "Drinks",
+      "sortOrder": 2,
+      "items": [
+        {
+          "id": "demo-item-cola",
+          "name": "Coca-Cola",
+          "description": null,
+          "price": 90,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": true,
+          "isVegan": false,
+          "isHalal": false,
+          "isGlutenFree": false,
+          "allergens": [],
+          "available": true,
+          "sortOrder": 0
+        },
+        {
+          "id": "demo-item-mojito",
+          "name": "Virgin Mojito",
+          "description": null,
+          "price": 220,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": true,
+          "isVegan": false,
+          "isHalal": false,
+          "isGlutenFree": false,
+          "allergens": [],
+          "available": true,
+          "sortOrder": 0
         }
       ]
     }
