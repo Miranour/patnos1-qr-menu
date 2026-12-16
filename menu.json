@@ -1,9 +1,9 @@
 {
-  "version": 1797455967830,
-  "updatedAt": "2026-12-16T21:19:27.830Z",
+  "version": 1797456743112,
+  "updatedAt": "2026-12-16T21:32:23.112Z",
   "restaurant": {
-    "name": "patnos cafe 1",
-    "branchName": "",
+    "name": "Nodedr Bistro (Demo)",
+    "branchName": "Main Branch",
     "currency": "TRY"
   },
   "categories": [
@@ -91,7 +91,7 @@
           "isHalal": true,
           "isGlutenFree": true,
           "allergens": [],
-          "available": true,
+          "available": false,
           "sortOrder": 0
         }
       ]
