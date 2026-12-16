@@ -1,0 +1,70 @@
+{
+  "version": 1765910000000,
+  "updatedAt": "2026-12-16T18:30:00.000Z",
+  "restaurant": {
+    "name": "Örnek Kafe",
+    "branchName": "Merkez Şube",
+    "currency": "TRY"
+  },
+  "categories": [
+    {
+      "id": "cat-sicak",
+      "name": "Sıcak İçecekler",
+      "sortOrder": 1,
+      "items": [
+        {
+          "id": "item-turk-kahvesi",
+          "name": "Türk Kahvesi",
+          "description": "Geleneksel köz tadında, lokum ve su ile",
+          "price": 80,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": true,
+          "isVegan": true,
+          "isHalal": true,
+          "isGlutenFree": true,
+          "allergens": [],
+          "available": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "item-latte",
+          "name": "Caffè Latte",
+          "description": "Taze çekilmiş espresso ve kadifemsi süt köpüğü",
+          "price": 125,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": true,
+          "isVegan": false,
+          "isHalal": true,
+          "isGlutenFree": true,
+          "allergens": ["Süt"],
+          "available": true,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "id": "cat-tatli",
+      "name": "Tatlılar",
+      "sortOrder": 2,
+      "items": [
+        {
+          "id": "item-san-sebastian",
+          "name": "San Sebastian Cheesecake",
+          "description": "Belçika çikolata sosu ile servis edilir",
+          "price": 185,
+          "halfPrice": null,
+          "imageUrl": null,
+          "isVeg": true,
+          "isVegan": false,
+          "isHalal": true,
+          "isGlutenFree": false,
+          "allergens": ["Süt", "Yumurta", "Gluten"],
+          "available": true,
+          "sortOrder": 1
+        }
+      ]
+    }
+  ]
+}

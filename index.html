@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>QR Menü</title>
+  <meta name="theme-color" content="#1c1917" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-muted: #f3ede4;
+      --text: #1c1917;
+      --muted: #6b6259;
+      --accent: #9a3412;
+      --accent-soft: #ffedd5;
+      --border: #e7dfd4;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #292524 0%, #1c1917 100%);
+      color: #faf7f2;
+      padding: 28px 18px 22px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero .branch {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #d6ccc2;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 10px;
+    }
+    .search-wrap {
+      max-width: 720px;
+      margin: 0 auto 10px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .cats {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
+    .cat-section { margin-top: 20px; scroll-margin-top: 122px; }
+    .cat-section:first-child { margin-top: 4px; }
+    .cat-title {
+      margin: 0 0 10px 2px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .items {
+      display: grid;
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .card.sold-out { opacity: 0.62; }
+    .thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex: 0 0 74px;
+      background: var(--surface-muted);
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .prices {
+      text-align: right;
+      flex: 0 0 auto;
+    }
+    .price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .half-price {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .desc {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--muted);
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); }
+
+    .state-box {
+      text-align: center;
+      padding: 48px 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .retry-btn {
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 18px 14px 28px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1 id="restaurant-name">Menü</h1>
+    <p id="branch-name" class="branch"></p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        id="search"
+        class="search-input"
+        type="search"
+        placeholder="Ürün veya kategori ara..."
+        autocomplete="off"
+      />
+    </div>
+    <nav id="cat-nav" class="cats" aria-label="Kategoriler"></nav>
+  </div>
+
+  <main id="content">
+    <div class="state-box">Menü yükleniyor…</div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script>
+    const moneyFmt = new Intl.NumberFormat("tr-TR", {
+      style: "currency",
+      currency: "TRY",
+      maximumFractionDigits: 2,
+    });
+
+    const elRestaurant = document.getElementById("restaurant-name");
+    const elBranch = document.getElementById("branch-name");
+    const elCatNav = document.getElementById("cat-nav");
+    const elContent = document.getElementById("content");
+    const elSearch = document.getElementById("search");
+    const elFooter = document.getElementById("footer");
+
+    let menuData = null;
+    let activeCategoryId = "ALL";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeImageUrl(url) {
+      if (!url || typeof url !== "string") return false;
+      return /^https?:\/\//i.test(url) || url.startsWith("./") || url.startsWith("images/");
+    }
+
+    function renderBadges(item) {
+      const list = [];
+      if (item.available === false) list.push('<span class="badge danger">Tükendi</span>');
+      if (item.isVegan) list.push('<span class="badge ok">Vegan</span>');
+      else if (item.isVeg) list.push('<span class="badge ok">Vejetaryen</span>');
+      if (item.isGlutenFree) list.push('<span class="badge accent">Glutensiz</span>');
+      if (item.isHalal) list.push('<span class="badge">Helal</span>');
+      if (Array.isArray(item.allergens) && item.allergens.length > 0) {
+        list.push('<span class="badge">Alerjen: ' + escapeHtml(item.allergens.join(", ")) + "</span>");
+      }
+      return list.length ? '<div class="badges">' + list.join("") + "</div>" : "";
+    }
+
+    function renderCategoriesNav(categories) {
+      const buttons = [
+        '<button type="button" class="cat-btn ' + (activeCategoryId === "ALL" ? "active" : "") + '" data-cat="ALL">Tümü</button>',
+        ...categories.map(
+          (c) =>
+            '<button type="button" class="cat-btn ' +
+            (activeCategoryId === c.id ? "active" : "") +
+            '" data-cat="' +
+            escapeHtml(c.id) +
+            '">' +
+            escapeHtml(c.name) +
+            "</button>",
+        ),
+      ];
+      elCatNav.innerHTML = buttons.join("");
+      elCatNav.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategoryId = btn.dataset.cat || "ALL";
+          renderMenu();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderMenu() {
+      if (!menuData) return;
+      const q = elSearch.value.trim().toLocaleLowerCase("tr-TR");
+      const allCats = (menuData.categories || []).slice().sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+      renderCategoriesNav(allCats);
+
+      const visibleCats = allCats
+        .filter((c) => activeCategoryId === "ALL" || c.id === activeCategoryId)
+        .map((c) => {
+          const items = (c.items || [])
+            .slice()
+            .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+            .filter((item) => {
+              if (!q) return true;
+              const hay = (c.name + " " + item.name + " " + (item.description || "")).toLocaleLowerCase("tr-TR");
+              return hay.includes(q);
+            });
+          return { ...c, items };
+        })
+        .filter((c) => c.items.length > 0);
+
+      if (visibleCats.length === 0) {
+        elContent.innerHTML = '<div class="state-box">Aramanıza uygun ürün bulunamadı.</div>';
+        return;
+      }
+
+      elContent.innerHTML = visibleCats
+        .map(
+          (cat) =>
+            '<section class="cat-section">' +
+            '<h2 class="cat-title"><span>' +
+            escapeHtml(cat.name) +
+            '</span><span class="cat-count">' +
+            cat.items.length +
+            "</span></h2>" +
+            '<div class="items">' +
+            cat.items
+              .map((item) => {
+                const imgHtml = isSafeImageUrl(item.imageUrl)
+                  ? '<img class="thumb" src="' +
+                    escapeHtml(item.imageUrl) +
+                    '" alt="' +
+                    escapeHtml(item.name) +
+                    '" loading="lazy" onerror="this.style.display=\'none\'" />'
+                  : "";
+                const halfHtml =
+                  item.halfPrice != null
+                    ? '<div class="half-price">Yarım: ' + moneyFmt.format(Number(item.halfPrice)) + "</div>"
+                    : "";
+                const descHtml = item.description
+                  ? '<p class="desc">' + escapeHtml(item.description) + "</p>"
+                  : "";
+                return (
+                  '<article class="card ' +
+                  (item.available === false ? "sold-out" : "") +
+                  '">' +
+                  imgHtml +
+                  '<div class="card-body">' +
+                  '<div class="card-top">' +
+                  '<h3 class="item-name">' +
+                  escapeHtml(item.name) +
+                  "</h3>" +
+                  '<div class="prices"><div class="price">' +
+                  moneyFmt.format(Number(item.price)) +
+                  "</div>" +
+                  halfHtml +
+                  "</div>" +
+                  "</div>" +
+                  descHtml +
+                  renderBadges(item) +
+                  "</div>" +
+                  "</article>"
+                );
+              })
+              .join("") +
+            "</div></section>",
+        )
+        .join("");
+    }
+
+    async function loadMenu() {
+      elContent.innerHTML = '<div class="state-box">Menü yükleniyor…</div>';
+      try {
+        const res = await fetch("./menu.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        menuData = await res.json();
+
+        const name = menuData.restaurant?.name || "Kafe Menü";
+        const branch = menuData.restaurant?.branchName || "";
+        document.title = name + " — QR Menü";
+        elRestaurant.textContent = name;
+        elBranch.textContent = branch;
+
+        const updatedText = menuData.updatedAt
+          ? new Date(menuData.updatedAt).toLocaleString("tr-TR")
+          : "";
+        elFooter.textContent = updatedText
+          ? "Fiyatlarımıza KDV dahildir · Son güncelleme: " + updatedText
+          : "Fiyatlarımıza KDV dahildir";
+
+        renderMenu();
+      } catch (err) {
+        elContent.innerHTML =
+          '<div class="state-box">Menü yüklenemedi. Lütfen internet bağlantınızı kontrol edin.<br/>' +
+          '<button type="button" class="retry-btn" onclick="loadMenu()">Tekrar Dene</button></div>';
+      }
+    }
+
+    elSearch.addEventListener("input", renderMenu);
+    loadMenu();
+  </script>
+</body>
+</html>
