@@ -1,6 +1,6 @@
 {
-  "version": 1797454794240,
-  "updatedAt": "2026-12-16T20:59:54.240Z",
+  "version": 1797454959202,
+  "updatedAt": "2026-12-16T21:02:39.202Z",
   "restaurant": {
     "name": "Nodedr Bistro (Demo)",
     "branchName": "Main Branch",
@@ -85,7 +85,7 @@
           "description": null,
           "price": 500,
           "halfPrice": null,
-          "imageUrl": "/api/uploads/95bbb3fb-8008-403a-b24e-63bb2c2e6f5e.jpeg",
+          "imageUrl": "./images/95bbb3fb-8008-403a-b24e-63bb2c2e6f5e.jpeg",
           "isVeg": false,
           "isVegan": false,
           "isHalal": true,
